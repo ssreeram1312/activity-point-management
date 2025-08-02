@@ -1,0 +1,493 @@
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, shrink-to-fit=no"
+		/>
+		<title>Student's Dashboard</title>
+		<link
+			rel="stylesheet"
+			href="../../assets/vendors/mdi/css/materialdesignicons.min.css"
+		/>
+		<link
+			rel="stylesheet"
+			href="../../assets/vendors/css/vendor.bundle.base.css"
+		/>
+		<link rel="stylesheet" href="../../assets/css/style.css" />
+		<link rel="shortcut icon" href="../../assets/images/favicon.ico" />
+	</head>
+	<body>
+		<div class="container-scroller">
+			<nav
+				class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row"
+			>
+				<div
+					class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center"
+				>
+					<a class="navbar-brand brand-logo" href="/ClientHome"><img
+							src="../../assets/images/logo.svg"
+							alt="logo"
+						/></a>
+					<a class="navbar-brand brand-logo-mini" href="/ClientHome"><img
+							src="../../assets/images/logo-mini.svg"
+							alt="logo"
+						/></a>
+				</div>
+				<div class="navbar-menu-wrapper d-flex align-items-stretch">
+					<button
+						class="navbar-toggler navbar-toggler align-self-center"
+						type="button"
+						data-toggle="minimize"
+					>
+						<span class="mdi mdi-menu"></span>
+					</button>
+					<ul class="navbar-nav navbar-nav-right">
+						<li class="nav-item nav-profile dropdown">
+							<a
+								class="nav-link dropdown-toggle"
+								id="profileDropdown"
+								href="#"
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+							>
+								<div class="nav-profile-img">
+									<img src="../../assets/images/faces/face0.jpg" alt="image" />
+									<span class="availability-status online"></span>
+								</div>
+								<div class="nav-profile-text">
+									<p class="mb-1 text-black">{{StudentName}}</p>
+								</div>
+							</a>
+							<div
+								class="dropdown-menu navbar-dropdown"
+								aria-labelledby="profileDropdown"
+							>
+								<a class="dropdown-item" href="/ClientSettings"><i
+										class="mdi mdi-settings me-2 text-gray"
+									></i>
+									Settings</a>
+								<div class="dropdown-divider"></div>
+								<form action="/logoutStudent" method="post">
+									<button type="submit" class="dropdown-item">
+										<i class="mdi mdi-logout me-2 text-primary"></i>
+										Signout
+									</button>
+								</form>
+							</div>
+						</li>
+					</ul>
+					<button
+						class="navbar-toggler navbar-toggler-right d-lg-none align-self-center"
+						type="button"
+						data-toggle="offcanvas"
+					>
+						<span class="mdi mdi-menu"></span>
+					</button>
+				</div>
+			</nav>
+			<div class="container-fluid page-body-wrapper">
+				<nav class="sidebar sidebar-offcanvas" id="sidebar">
+					<ul class="nav">
+						<li class="nav-item nav-profile">
+							<a href="/ClientSettings" class="nav-link">
+								<div class="nav-profile-image">
+									<img
+										src="../../assets/images/faces/face0.jpg"
+										alt="profile"
+									/>
+									<span class="login-status online"></span>
+								</div>
+								<div class="nav-profile-text d-flex flex-column">
+									<span class="font-weight-bold mb-2">{{StudentName}}</span>
+									<span class="text-secondary text-small">S{{StudentSemester}}
+										{{StudentBranch}}</span>
+								</div>
+								<i class="mdi mdi-settings text-muted nav-profile-badge"></i>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="/ClientHome">
+								<span class="menu-title">Dashboard</span>
+								<i class="mdi mdi-home menu-icon"></i>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a
+								class="nav-link"
+								data-bs-toggle="collapse"
+								href="#general-pages"
+								aria-expanded="false"
+								aria-controls="general-pages"
+							>
+								<span class="menu-title">Uploaded</span>
+								<i class="menu-arrow"></i>
+							</a>
+							<div class="collapse" id="general-pages">
+								<ul class="nav flex-column sub-menu">
+									<li class="nav-item">
+										<a class="nav-link" href="/ClientSubmitted">
+											Submitted
+										</a></li>
+									<li class="nav-item">
+										<a class="nav-link" href="/ClientApproved">
+											Approved
+										</a></li>
+									<li class="nav-item">
+										<a class="nav-link" href="/ClientRejected">
+											Rejected
+										</a></li>
+								</ul>
+							</div>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="/ClientAllUploads">
+								<span class="menu-title">All Uploads</span>
+								<i class="mdi mdi-folder-upload menu-icon"></i>
+							</a>
+						</li>
+						<li class="nav-item sidebar-actions">
+							<span class="nav-link">
+								<div class="border-bottom"></div>
+								<a
+									class="btn btn-block btn-lg btn-gradient-primary mt-4"
+									href="/ClientUploadCertificate"
+								>
+									<i class="mdi mdi-cloud-upload me-2"></i>
+									Upload
+								</a>
+							</span>
+						</li>
+					</ul>
+				</nav>
+				<div class="main-panel">
+					<div class="content-wrapper">
+						<div class="page-header">
+							<h3 class="page-title">
+								<span
+									class="page-title-icon bg-gradient-primary text-white me-2"
+								>
+									<i class="mdi mdi-settings"></i>
+								</span>
+								Settings
+							</h3>
+							<nav aria-label="breadcrumb">
+								<ul class="breadcrumb">
+									<li class="breadcrumb-item active" aria-current="page">
+										<a
+											href="/ClientSettings"
+											class="btn btn-sm btn-gradient-primary"
+										><i class="mdi mdi-keyboard-return me-2"></i>Back</a>
+									</li>
+								</ul>
+							</nav>
+						</div>
+						<div class="alert alert-danger">
+							Please be caution when altering the KTU ID as it could potentially
+							cause issues with data retrieval in the future.
+						</div>
+						<form action="/ChangeClientSettings" method="post">
+							<div class="col-12 grid-margin stretch-card">
+								<div class="card">
+									<div class="card-body">
+										<h4 class="card-title">Personal Information</h4>
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label class="col-sm-3 col-form-label">Full Name</label>
+													<div class="col-sm-9">
+														<input
+															name="PIfullname"
+															type="text"
+															class="form-control"
+															data-toggle="tooltip"
+															title="Enter your full name with space in between. Name should contain only three words at maximum, for now. (A bug is present that will break the database.)"
+															value="{{fullName}}"
+														/>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label
+														class="col-sm-3 col-form-label"
+													>Password</label>
+													<div class="col-sm-9">
+														<input
+															name="PIpassword"
+															type="text"
+															class="form-control"
+															placeholder="Enter new password, if you want to change, else leave it blank"
+															autocomplete="off"
+														/>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label class="col-sm-3 col-form-label">Roll Number</label>
+													<div class="col-sm-9">
+														<input
+															name="PIrollnumber"
+															type="number"
+															value={{rollNo}}
+															class="form-control file-upload-info"
+														/>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label class="col-sm-3 col-form-label">Email</label>
+													<div class="col-sm-9">
+														<input
+															name="PIemail"
+															type="email"
+															class="form-control"
+															value={{email}}
+														/>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label class="col-sm-3 col-form-label">Phone Number</label>
+													<div class="col-sm-9">
+														<input
+															name="PIphonenumber"
+															type="number"
+															class="form-control"
+															value={{phoneNumber}}
+														/>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label class="col-sm-3 col-form-label">Date of Birth</label>
+													<div class="col-sm-9">
+														<input
+															name="PIdob"
+															type="date"
+															class="form-control"
+															value={{dateOfBirth}}
+														/>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label class="col-sm-3 col-form-label">Gender</label>
+													<div class="col-sm-9">
+														<select name="PIgender" class="form-control">
+															<option
+																value="Male"
+																{{selectedMale}}
+															>Male</option>
+															<option
+																value="Female"
+																{{selectedFemale}}
+															>Female</option>
+															<option
+																value="Other"
+																{{selectedOther}}
+															>Other</option>
+														</select>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="col-12 grid-margin stretch-card">
+								<div class="card">
+									<div class="card-body">
+										<h4 class="card-title">Academics</h4>
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label class="col-sm-3 col-form-label">Date of
+														Admission</label>
+													<div class="col-sm-9">
+														<input
+															name="Aadmissiondate"
+															type="date"
+															class="form-control"
+															value={{dateOfAdmission}}
+														/>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label class="col-sm-3 col-form-label">Teacher's KTU
+														ID</label>
+													<div class="col-sm-9">
+														<input
+															name="Ateachktuid"
+															type="text"
+															data-toggle="tooltip"
+															title="Please be cautious"
+															class="form-control"
+															value="{{teacherKTUID}}"
+															required
+														/>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label class="col-sm-3 col-form-label">Your KTU ID</label>
+													<div class="col-sm-9">
+														<input
+															name="Astudktuid"
+															type="text"
+															data-toggle="tooltip"
+															title="Please be cautious"
+															class="form-control"
+															value="{{studentKTUID}}"
+															required
+														/>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label class="col-sm-3 col-form-label">Admission Quota</label>
+													<div class="col-sm-9">
+														<select name="Aquota" class="form-control" required>
+															<option
+																disabled
+																value="N/A"
+																{{selectedQuotaNone}}
+															>N/A</option>
+															<option
+																value="Merit"
+																{{selectedQuota1}}
+															>Merit</option>
+															<option
+																value="Management"
+																{{selectedQuota2}}
+															>Management</option>
+															<option
+																value="NRI"
+																{{selectedQuota3}}
+															>NRI</option>
+															<option
+																value="Other"
+																{{selectedQuota4}}
+															>Other</option>
+														</select>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label class="col-sm-3 col-form-label">Admission Type</label>
+													<div class="col-sm-9">
+														<select name="Aadmissiontype" class="form-control">
+															<option disabled {{selectedATNone}}>N/A</option>
+															<optgroup label="B.Tech">
+																<option {{selectedAT01}}>B.Tech FULL TIME 2015</option>
+																<option {{selectedAT02}}>B.Tech PART TIME 2016</option>
+																<option {{selectedAT03}}>B.Tech FULL TIME 2019</option>
+																<option {{selectedAT04}}>B.Tech PART TIME 2020</option>
+																<option {{selectedAT05}}>B.Tech Working
+																	Professional 2019</option>
+															</optgroup>
+															<optgroup label="M.Tech">
+																<option {{selectedAT06}}>M.Tech FULL TIME 2015</option>
+																<option {{selectedAT07}}>M.Tech PART TIME 2016</option>
+																<option {{selectedAT08}}>M.Tech FULL TIME 2022</option>
+																<option {{selectedAT09}}>M.Tech PART TIME 2022</option>
+																<option {{selectedAT10}}>M.Tech Working
+																	Professional 2023</option>
+															</optgroup>
+															<option value="Other" {{selectedAT11}}>Other
+																(Choose this option if you don't know)</option>
+														</select>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label class="col-sm-3 col-form-label">Admission
+														Number</label>
+													<div class="col-sm-9">
+														<input
+															type="text"
+															name="Aadmissionnumber"
+															class="form-control file-upload-info"
+															value="{{admissionNumber}}"
+														/>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group row">
+													<label class="col-sm-3 col-form-label">Current
+														Semester</label>
+													<div class="col-sm-9">
+														<select name="Asemester" class="form-control">
+															<option
+																disabled
+																value="None"
+																{{selectedSemNone}}
+															>None</option>
+															<option value="1" {{selectedSem1}}>1</option>
+															<option value="2" {{selectedSem2}}>2</option>
+															<option value="3" {{selectedSem3}}>3</option>
+															<option value="4" {{selectedSem4}}>4</option>
+															<option value="5" {{selectedSem5}}>5</option>
+															<option value="6" {{selectedSem6}}>6</option>
+															<option value="7" {{selectedSem7}}>7</option>
+															<option value="8" {{selectedSem8}}>8</option>
+														</select>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<button
+								type="submit"
+								class="btn btn-gradient-success grid-margin me-2"
+							>Save Changes</button>
+						</form>
+					</div>
+					<footer class="footer">
+						<div class="container-fluid d-flex justify-content-between">
+							<span
+								class="text-muted d-block text-center text-sm-start d-sm-inline-block"
+							>Copyright © Point-Portal</span>
+						</div>
+					</footer>
+				</div>
+			</div>
+		</div>
+		<script src="../../assets/vendors/js/vendor.bundle.base.js"></script>
+		<script src="../../assets/vendors/chart.js/Chart.min.js"></script>
+		<script
+			src="../../assets/js/jquery.cookie.js"
+			type="text/javascript"
+		></script>
+		<script src="../../assets/js/off-canvas.js"></script>
+		<script src="../../assets/js/hoverable-collapse.js"></script>
+		<script src="../../assets/js/misc.js"></script>
+		<script src="../../assets/js/dashboard.js"></script>
+	</body>
+</html>

@@ -1,0 +1,4 @@
+{
+  "publicKey": "YOUR_VAPID_PUBLIC_KEY_HERE",
+  "privateKey": "YOUR_VAPID_PRIVATE_KEY_HERE"
+}
